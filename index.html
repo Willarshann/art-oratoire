@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art Oratoire — Guide de révision</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --border: #E4E0D8;
+  --text: #1A1814;
+  --text-muted: #6B6760;
+  --accent: #C8952A;
+  --accent-light: #F5EDD8;
+  --accent-dark: #9A6F1A;
+  --blue: #1E4A7A;
+  --blue-light: #E8F0F8;
+  --green: #2A6B4A;
+  --green-light: #E8F5EE;
+  --red: #8B2020;
+  --red-light: #F8EAEA;
+  --purple: #4A2A7A;
+  --purple-light: #F0EAF8;
+  --pink: #8B2A5A;
+  --pink-light: #F8EAF2;
+  --teal: #1A6B6B;
+  --teal-light: #E8F5F5;
+  --nav-w: 220px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--nav-w);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  background: var(--text);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 0;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  padding: 0 1.5rem 2rem;
+  border-bottom: 0.5px solid #333;
+}
+
+.sidebar-brand h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: #FFFFFF;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.sidebar-brand p {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sidebar-progress {
+  padding: 1rem 1.5rem;
+  border-bottom: 0.5px solid #333;
+}
+
+.progress-label {
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+  height: 3px;
+  background: #333;
+  border-radius: 2px;
+}
+
+.progress-bar-fill {
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+.progress-num {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+  text-align: right;
+}
+
+.nav-group {
+  padding: 1.5rem 0 0;
+}
+
+.nav-group-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #555;
+  padding: 0 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.6rem 1.5rem;
+  cursor: pointer;
+  color: #999;
+  font-size: 13px;
+  font-weight: 400;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+}
+
+.nav-item:hover {
+  color: #DDD;
+  background: rgba(255,255,255,0.04);
+}
+
+.nav-item.active {
+  color: #FFFFFF;
+  border-left-color: var(--accent);
+  background: rgba(200,149,42,0.1);
+}
+
+.nav-item .nav-icon {
+  font-size: 16px;
+  min-width: 16px;
+}
+
+/* MAIN */
+.main {
+  margin-left: var(--nav-w);
+  flex: 1;
+  padding: 3rem 3.5rem;
+  max-width: 860px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* PAGE HEADER */
+.page-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.page-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.page-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 0.875rem;
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.highlight-box {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.highlight-box strong {
+  color: var(--accent-dark);
+}
+
+/* PILIERS */
+.piliers-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.pilier {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  transition: transform 0.15s;
+}
+
+.pilier:hover { transform: translateY(-2px); }
+
+.pilier-emoji { font-size: 32px; margin-bottom: 10px; display: block; }
+.pilier-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.pilier-tag { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; margin-bottom: 10px; display: block; }
+.pilier-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+.pilier-logos { border-top: 3px solid var(--blue); }
+.pilier-logos .pilier-tag { color: var(--blue); }
+.pilier-pathos { border-top: 3px solid var(--accent); }
+.pilier-pathos .pilier-tag { color: var(--accent-dark); }
+.pilier-ethos { border-top: 3px solid var(--green); }
+.pilier-ethos .pilier-tag { color: var(--green); }
+
+/* RULE LIST */
+.rule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rule-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rule-num {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.num-gold { background: var(--accent-light); color: var(--accent-dark); }
+.num-blue { background: var(--blue-light); color: var(--blue); }
+.num-green { background: var(--green-light); color: var(--green); }
+
+/* STEPS GRID */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.step {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.step-num { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.step-name { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* EXORDES */
+.exorde-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exorde {
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid;
+}
+
+.exorde-type {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.exorde-text {
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.ex-1 { border-color: #5DCAA5; background: var(--green-light); }
+.ex-1 .exorde-type { color: var(--green); }
+.ex-2 { border-color: #85B7EB; background: var(--blue-light); }
+.ex-2 .exorde-type { color: var(--blue); }
+.ex-3 { border-color: #EF9F27; background: var(--accent-light); }
+.ex-3 .exorde-type { color: var(--accent-dark); }
+.ex-4 { border-color: #ED93B1; background: var(--pink-light); }
+.ex-4 .exorde-type { color: var(--pink); }
+.ex-5 { border-color: #AFA9EC; background: var(--purple-light); }
+.ex-5 .exorde-type { color: var(--purple); }
+.ex-6 { border-color: #5DCAA5; background: var(--teal-light); }
+.ex-6 .exorde-type { color: var(--teal); }
+.ex-7 { border-color: #378ADD; background: var(--blue-light); }
+.ex-7 .exorde-type { color: var(--blue); }
+
+/* SECRETS */
+.secrets-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.secret {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.secret-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-dark);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.secret-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 500;
+  margin: 2px;
+}
+
+.badge-gold { background: var(--accent-light); color: var(--accent-dark); }
+.badge-blue { background: var(--blue-light); color: var(--blue); }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-purple { background: var(--purple-light); color: var(--purple); }
+
+/* MEMO FLASH */
+.memo-hint {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.memo-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.memo-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.memo-card:hover { transform: translateY(-2px); }
+
+.memo-front {
+  padding: 1.25rem;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--bg);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.memo-back {
+  padding: 1.25rem;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  display: none;
+}
+
+.memo-card.open .memo-back { display: block; }
+
+.memo-card .memo-toggle {
+  font-size: 11px;
+  color: var(--accent);
+  text-align: center;
+  padding: 6px;
+  border-top: 0.5px solid var(--border);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* QUIZ */
+.score-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.875rem 1.25rem;
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  font-size: 14px;
+}
+
+.score-bar strong { color: var(--accent-dark); }
+
+.quiz-q {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.quiz-question {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-opt {
+  padding: 9px 14px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  background: transparent;
+  text-align: left;
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+}
+
+.quiz-opt:hover { background: var(--bg); }
+
+.quiz-opt.correct {
+  background: var(--green-light);
+  border-color: #5DCAA5;
+  color: var(--green);
+  font-weight: 500;
+}
+
+.quiz-opt.wrong {
+  background: var(--red-light);
+  border-color: #E24B4A;
+  color: var(--red);
+}
+
+.quiz-feedback {
+  display: none;
+  font-size: 13px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.fb-correct { background: var(--green-light); color: var(--green); }
+.fb-wrong { background: var(--red-light); color: var(--red); }
+
+.reset-btn {
+  margin-left: auto;
+  padding: 6px 14px;
+  background: transparent;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-muted);
+  transition: all 0.15s;
+}
+
+.reset-btn:hover { background: var(--bg); }
+
+/* DICTION */
+.diction-card {
+  background: var(--text);
+  border-radius: 12px;
+  padding: 1.75rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.diction-card p {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: #F7F5F0;
+  line-height: 1.7;
+}
+
+.diction-card span {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+}
+
+/* CONF GRID */
+.conf-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.conf-item {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .layout { flex-direction: column; }
+  .sidebar { position: relative; width: 100%; flex-direction: row; flex-wrap: wrap; padding: 1rem; }
+  .main { margin-left: 0; padding: 1.5rem; }
+  .piliers-grid { grid-template-columns: 1fr; }
+  .steps-grid, .secrets-grid, .memo-grid, .conf-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h1>Art Oratoire</h1>
+    <p>Guide de révision</p>
+  </div>
+  <div class="sidebar-progress">
+    <div class="progress-label">Progression quiz</div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div>
+    <div class="progress-num" id="prog-text">0 / 10</div>
+  </div>
+  <nav class="nav-group">
+    <div class="nav-group-label">Théorie</div>
+    <div class="nav-item active" onclick="show('def', this)"><span class="nav-icon">📖</span> Définition</div>
+    <div class="nav-item" onclick="show('piliers', this)"><span class="nav-icon">🏛️</span> 3 Piliers</div>
+    <div class="nav-item" onclick="show('confiance', this)"><span class="nav-icon">🛡️</span> Confiance</div>
+  </nav>
+  <nav class="nav-group">
+    <div class="nav-group-label">Discours</div>
+    <div class="nav-item" onclick="show('intro', this)"><span class="nav-icon">🎬</span> Introduction</div>
+    <div class="nav-item" onclick="show('exorde', this)"><span class="nav-icon">⚡</span> Exordes</div>
+    <div class="nav-item" onclick="show('diction', this)"><span class="nav-icon">🗣️</span> Diction</div>
+  </nav>
+  <nav class="nav-group">
+    <div class="nav-group-label">Pratique</div>
+    <div class="nav-item" onclick="show('secrets', this)"><span class="nav-icon">🔑</span> Secrets clés</div>
+    <div class="nav-item" onclick="show('memo', this)"><span class="nav-icon">🃏</span> Mémo flash</div>
+    <div class="nav-item" onclick="show('quiz', this)"><span class="nav-icon">✅</span> Quiz</div>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- 1. DÉFINITION -->
+<div id="def" class="page active">
+  <div class="page-header">
+    <div class="page-eyebrow">Fondamentaux</div>
+    <h2 class="page-title">Définition de l'art oratoire</h2>
+    <p class="page-desc">Cours de base — source : document imprimé</p>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Formule clé :</strong> L'art oratoire, c'est l'art d'être convaincu, donc convaincant. Votre posture et votre message vont ensemble.
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Définition</div>
+    <h3>Qu'est-ce que l'art oratoire ?</h3>
+    <p>L'art oratoire est <strong>l'art de la prise de parole en public</strong> — pour un public-cible, pour la presse ou pour le grand public. Il vise à faire de vous un <em>porte-parole</em>, c'est-à-dire vous prononcer au nom d'une entité physique ou morale, ou en votre propre nom, pour expliquer une cause, porter un sujet ou faire l'actualité.</p>
+    <p style="margin-top:0.75rem">La prise de parole en public implique d'être maître de son sujet, de l'avoir préparé et répété, d'adopter une posture charismatique, de ne pas être effrayé, et d'avoir anticipé toutes les questions de l'auditoire.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Règles de base</div>
+    <h3>7 règles fondamentales</h3>
+    <ul class="rule-list">
+      <li><span class="rule-num num-gold">1</span> Se connaître</li>
+      <li><span class="rule-num num-gold">2</span> Connaître son public</li>
+      <li><span class="rule-num num-gold">3</span> Connaître et maîtriser son sujet</li>
+      <li><span class="rule-num num-gold">4</span> Pratiquer la respiration — gestion du trac</li>
+      <li><span class="rule-num num-gold">5</span> Bien se préparer</li>
+      <li><span class="rule-num num-gold">6</span> Utiliser la gestuelle</li>
+      <li><span class="rule-num num-gold">7</span> Pratiquer le regard</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Avantages</div>
+    <h3>5 bénéfices de l'art oratoire</h3>
+    <ul class="rule-list">
+      <li><span class="rule-num num-green">1</span> Être sollicité</li>
+      <li><span class="rule-num num-green">2</span> Être épanoui</li>
+      <li><span class="rule-num num-green">3</span> Être admiré — bonnes relations interpersonnelles</li>
+      <li><span class="rule-num num-green">4</span> Augmentation de l'estime de soi</li>
+      <li><span class="rule-num num-green">5</span> Gagner beaucoup plus que les autres</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 2. PILIERS -->
+<div id="piliers" class="page">
+  <div class="page-header">
+    <div class="page-eyebrow">Aristote</div>
+    <h2 class="page-title">Les 3 piliers de la persuasion</h2>
+    <p class="page-desc">Cours du 17/04/2026 — la base de tout discours convaincant</p>
+  </div>
+
+  <div class="piliers-grid">
+    <div class="pilier pilier-logos">
+      <span class="pilier-emoji">🧠</span>
+      <div class="pilier-name">Logos</div>
+      <span class="pilier-tag">La logique</span>
+      <p class="pilier-desc">Convaincre avec la logique, les arguments et la maîtrise du discours et du sujet.</p>
+    </div>
+    <div class="pilier pilier-pathos">
+      <span class="pilier-emoji">❤️</span>
+      <div class="pilier-name">Pathos</div>
+      <span class="pilier-tag">L'émotion</span>
+      <p class="pilier-desc">Convaincre en faisant ressentir des émotions à travers les gestes, la voix et l'intonation.</p>
+    </div>
+    <div class="pilier pilier-ethos">
+      <span class="pilier-emoji">🏛️</span>
+      <div class="pilier-name">Ethos</div>
+      <span class="pilier-tag">La crédibilité</span>
+      <p class="pilier-desc">Convaincre par la crédibilité et le caractère de l'orateur — ce que le public perçoit de vous.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Pathos — détail</div>
+    <h3>Le Pathos : faire ressentir</h3>
+    <p style="margin-bottom:0.75rem">L'un des éléments les plus importants d'Aristote dans la prise de parole. Le Pathos passe par les gestes, la voix et l'intonation.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:0.75rem">
+      <span class="badge badge-gold">Tristesse</span>
+      <span class="badge badge-blue">Joie</span>
+      <span class="badge badge-red">Colère</span>
+      <span class="badge badge-red">Peur</span>
+      <span class="badge badge-green">Compassion</span>
+    </div>
+    <p>Convaincre = faire ressentir des émotions. L'expression faciale est le mobile de transmission d'émotion.</p>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Règle des 80/20 :</strong> 80% de votre message passe par vos gestes, votre attitude, votre regard, votre corps. Seulement 20% est verbal. (Secret n°21 — Didier Pénissard)
+  </div>
+</div>
+
+<!-- 3. CONFIANCE -->
+<div id="confiance" class="page">
+  <div class="page-header">
+    <div class="page-eyebrow">Techniques</div>
+    <h2 class="page-title">Inspirer et transférer la confiance</h2>
+    <p class="page-desc">Notes de cours — par quels moyens l'orateur peut inspirer confiance ?</p>
+  </div>
+
+  <div class="conf-grid">
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">1</span> Maîtrise de la langue de communication</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">2</span> Se faire confiance — avoir la confiance en soi</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">3</span> Maîtrise du sujet (matière)</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">4</span> Établir une connexion avec l'audience — cadrer et recentrer</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">5</span> Bonne posture</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">6</span> Ne pas avoir de regard fuyant</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">7</span> Disposer d'un plan de présentation (psychologique + écrit)</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">8</span> Tenue vestimentaire soignée</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">9</span> Objectifs clairs et bien définis</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">10</span> Maîtrise des gestes</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">11</span> Gestion de la voix — intonation</div>
+    <div class="conf-item"><span class="rule-num num-gold" style="flex-shrink:0">12</span> Côté éthique — caractère de l'orateur (Ethos)</div>
+    <div class="conf-item" style="grid-column:1/-1"><span class="rule-num num-gold" style="flex-shrink:0">13</span> Expression faciale — vecteur d'émotion (Pathos) — mobile de transmission d'émotion</div>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Gestion du trac</div>
+    <h3>Le trac : ami ou ennemi ?</h3>
+    <p style="margin-bottom:0.75rem">Le trac est un <strong>apport d'énergie</strong> engendré par les hormones de stress (adrénaline). Ne le voyez pas comme un ennemi, mais comme un ami qui vous apporte des forces supplémentaires.</p>
+    <p>Astuce de Pénissard : remplacez <em>« Je panique »</em> (forte charge émotionnelle) par <em>« J'appréhende »</em> (charge émotionnelle plus faible). Utilisez des mots à charge émotionnelle faible et votre peur diminuera d'intensité.</p>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Loi du yoga :</strong> Il est impossible d'être stressé et tendu quand on adopte une respiration calme et profonde. Contrôlez votre respiration, vous contrôlez votre état d'être. (Secret n°16)
+  </div>
+</div>
+
+<!-- 4. INTRODUCTION -->
+<div id="intro" class="page">
+  <div class="page-header">
+    <div class="page-eyebrow">Structure du discours</div>
+    <h2 class="page-title">Introduction d'un discours</h2>
+    <p class="page-desc">Cours du 17/04/2026 — plan de rédaction en 4 étapes</p>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Règle fondamentale :</strong> L'introduction représente 10–15% de la durée totale. Son rôle est de transformer un public passif en un auditoire attentif et bienveillant. Si l'attention n'est pas capturée dans les <strong>30 premières secondes</strong>, vous avez loupé votre intervention pour la suite. (Secret n°6)
+  </div>
+
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">Étape 1</div>
+      <div class="step-name">⚓ Accroche (Exorde)</div>
+      <div class="step-desc">Capter l'attention dès les premières secondes avec une formule percutante.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">Étape 2</div>
+      <div class="step-name">🗺️ Sujet amené</div>
+      <div class="step-desc">Présenter le thème général et le contexte pour situer l'auditoire.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">Étape 3</div>
+      <div class="step-name">❓ Problématique / Objectif</div>
+      <div class="step-desc">Définir la question centrale ou le message clé que vous allez défendre.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">Étape 4</div>
+      <div class="step-name">📋 Annonce du plan</div>
+      <div class="step-desc">Présenter brièvement les grandes étapes du discours pour guider l'auditoire.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Exemple complet — exercice de classe</div>
+    <h3>Sujet : l'IVG</h3>
+    <p><strong>Accroche :</strong> « Mesdames et Messieurs, bonsoir ! Et si je vous disais que l'interruption volontaire d'une grossesse demeure un sujet profondément sensible au croisement des convictions morales, religieuses et sociales… »</p>
+    <p style="margin-top:0.75rem"><strong>Définition :</strong> Acte médical permettant à une femme de mettre fin à une grossesse de manière volontaire.</p>
+    <p style="margin-top:0.75rem"><strong>Problématique :</strong> Faut-il limiter ou élargir l'accès à l'IVG ? Est-elle un droit fondamental des femmes ?</p>
+    <p style="margin-top:0.75rem"><strong>Plan :</strong> 1° Définir l'IVG en détail · 2° Pourquoi est-ce un sujet si important · 3° L'IVG dans un contexte social et un contexte humain.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Méthode Dale Carnegie</div>
+    <h3>Les 3 principes pour convaincre</h3>
+    <ul class="rule-list">
+      <li><span class="rule-num num-blue">1</span> Ayez un plan avant de vous exprimer — sachez pourquoi vous parlez et quel est votre but.</li>
+      <li><span class="rule-num num-blue">2</span> Restez sur ce plan — ne partez pas en conjecture sur d'autres sujets.</li>
+      <li><span class="rule-num num-blue">3</span> Résumez à la fin les points importants de votre plan.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 5. EXORDES -->
+<div id="exorde" class="page">
+  <div class="page-header">
+    <div class="page-eyebrow">L'accroche</div>
+    <h2 class="page-title">Types d'exordes</h2>
+    <p class="page-desc">Cours du 20/03/2026 — courts, clairs, percutants</p>
+  </div>
+
+  <p style="font-size:14px;color:var(--text-muted);margin-bottom:1.25rem">Les exordes sont conçus pour capter l'attention dès les premières secondes. Ils doivent être courts, clairs et surprenants.</p>
+
+  <div class="exorde-list">
+    <div class="exorde ex-1">
+      <div class="exorde-type">1 — Exorde narratif</div>
+      <div class="exorde-text">« Il y a trois ans, je me suis retrouvé face à une décision qui allait changer ma vie. Ce jour-là, j'ai compris que le courage ne se mesure pas à l'absence de peur, mais à la force de continuer malgré elle. »</div>
+    </div>
+    <div class="exorde ex-2">
+      <div class="exorde-type">2 — Exorde interrogatif</div>
+      <div class="exorde-text">« Avez-vous déjà compté combien de fois, dans une journée, vous renoncez à dire ce que vous pensez vraiment ? »</div>
+    </div>
+    <div class="exorde ex-3">
+      <div class="exorde-type">3 — Exorde percutant (statistique / fait marquant)</div>
+      <div class="exorde-text">« Chaque minute, 20 000 bouteilles en plastique sont vendues dans le monde. Et si je vous disais que chacune d'elles pourrait rester sur Terre plus longtemps que nous ? »</div>
+    </div>
+    <div class="exorde ex-4">
+      <div class="exorde-type">4 — La confession</div>
+      <div class="exorde-text">« Je dois vous avouer quelque chose que je n'ai jamais dit publiquement… »</div>
+    </div>
+    <div class="exorde ex-5">
+      <div class="exorde-type">5 — La question provocatrice</div>
+      <div class="exorde-text">« Et si je vous disais que… » ou « Combien d'entre vous ont déjà… ? »</div>
+    </div>
+    <div class="exorde ex-6">
+      <div class="exorde-type">6 — Le scénario futuriste</div>
+      <div class="exorde-text">« Imaginez que nous nous trouvons en 2050… »</div>
+    </div>
+    <div class="exorde ex-7">
+      <div class="exorde-type">7 — Le chiffre choc</div>
+      <div class="exorde-text">« 90% de ce que nous croyons savoir sur… est faux. »</div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. DICTION -->
+<div id="diction" class="page">
+  <div class="page-header">
+    <div class="page-eyebrow">Expression orale</div>
+    <h2 class="page-title">Diction et gestion de la voix</h2>
+    <p class="page-desc">Cours du 20/03/2026 — maîtrise vocale</p>
+  </div>
+
+  <div class="diction-card">
+    <span>Exercice de diction — cours du 20/03</span>
+    <p>« Il faut qu'un sage garde-chasse chasse tous les chats qui chassent dans sa chasse. »</p>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Voix et intonation</div>
+    <h3>La voix : votre instrument unique</h3>
+    <p>Votre voix est un instrument rare, car UNIQUE. Servez-vous de votre voix pour enchanter, séduire votre auditoire. Votre voix peut vous apporter des satisfactions extraordinaires en termes d'audience. (Secret n°13)</p>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Auto-évaluation — exercice réel</div>
+    <h3>Points notés lors d'une présentation</h3>
+    <ul class="rule-list">
+      <li><span class="rule-num num-gold">1</span> Le regard et l'honnêteté envers l'auditoire</li>
+      <li><span class="rule-num" style="background:var(--red-light);color:var(--red)">2</span> Aurais dû mieux gérer la gestion corporelle — tremblements, jeu de pieds, bégaiement</li>
+      <li><span class="rule-num" style="background:var(--red-light);color:var(--red)">3</span> La voix était claire mais le débit était trop rapide</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-eyebrow">Secrets sur la voix</div>
+    <h3>Maîtriser son débit et son intonation</h3>
+    <ul class="rule-list">
+      <li><span class="rule-num num-blue">—</span> Bougez en fonction de ce que vous dites et des émotions que vous voulez faire passer. (Secret n°14)</li>
+      <li><span class="rule-num num-blue">—</span> Parlez le plus en images. Utilisez des métaphores et des analogies du quotidien. (Secret n°30)</li>
+      <li><span class="rule-num num-blue">—</span> Mémorisez votre phrase d'ouverture — une fois dans le rythme, le reste s'écoule plus facilement. (Secret n°8)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 7. SECRETS -->
+<div id="secrets" class="page">
+  <div class="page-header">
+    <div class="page-eyebrow">Didier Pénissard</div>
+    <h2 class="page-title">Les secrets du conférencier</h2>
+    <p class="page-desc">Sélection des secrets les plus importants pour l'examen</p>
+  </div>
+
+  <div class="secrets-grid">
+    <div class="secret">
+      <div class="secret-label">Secret n°1</div>
+      <div class="secret-text">Le trac = énergie en PLUS causée par l'adrénaline. C'est votre allié, pas votre ennemi.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°3</div>
+      <div class="secret-text">La meilleure façon de réussir une intervention = connaître votre sujet à FOND.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°5</div>
+      <div class="secret-text">Avant tout, définissez vos objectifs : « Qu'est-ce que je veux atteindre avec mon message ? »</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°6</div>
+      <div class="secret-text">L'introduction est la partie la plus importante. 30 premières secondes = tout se joue là.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°8</div>
+      <div class="secret-text">Mémorisez votre phrase d'ouverture. Une fois dans le rythme, le reste suit naturellement.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°13</div>
+      <div class="secret-text">Votre voix est un instrument UNIQUE. Servez-vous-en pour enchanter et séduire l'auditoire.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°15</div>
+      <div class="secret-text">Soyez vous-même. Plus vous êtes naturel, plus vous serez écouté et apprécié.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°16</div>
+      <div class="secret-text">Loi du yoga : impossible d'être stressé avec une respiration calme et profonde. Contrôlez votre souffle.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°18</div>
+      <div class="secret-text">Trou de mémoire ? Prétextez de boire un verre d'eau. Gagnez le temps de retrouver le fil.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°19</div>
+      <div class="secret-text">Visualisez-vous en train de réussir votre intervention, avec charisme et conviction. L'image s'impose au subconscient.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°21</div>
+      <div class="secret-text">80% de votre message = gestes + attitude + regard + corps. Seulement 20% est verbal.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°24</div>
+      <div class="secret-text">Votre manière d'être (attitudes, présence, gestuelle) compte 10 fois plus que votre façon de parler.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°26</div>
+      <div class="secret-text">Ayez un « squelette » : UNE idée-force centrale. Chaque argument doit y être relié. Revenez souvent au squelette.</div>
+    </div>
+    <div class="secret">
+      <div class="secret-label">Secret n°30</div>
+      <div class="secret-text">Parlez le plus en images. Utilisez des métaphores, comparaisons et analogies du quotidien pour être compris.</div>
+    </div>
+    <div class="secret" style="grid-column:1/-1">
+      <div class="secret-label">Secret n°31</div>
+      <div class="secret-text">Dédramatisez. On n'a <strong>jamais</strong> mangé quelqu'un qui s'exprime en public. JAMAIS. Et si votre intervention n'est pas réussie, dans une semaine votre auditoire l'aura complètement oubliée.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. MÉMO FLASH -->
+<div id="memo" class="page">
+  <div class="page-header">
+    <div class="page-eyebrow">Révision active</div>
+    <h2 class="page-title">Mémo flash</h2>
+    <p class="page-desc">Cliquez sur une carte pour révéler la réponse.</p>
+  </div>
+
+  <p class="memo-hint">👆 Cliquez sur une carte pour révéler la définition</p>
+
+  <div class="memo-grid" id="memo-grid"></div>
+</div>
+
+<!-- 9. QUIZ -->
+<div id="quiz" class="page">
+  <div class="page-header">
+    <div class="page-eyebrow">Auto-évaluation</div>
+    <h2 class="page-title">Quiz — simulation examen</h2>
+    <p class="page-desc">10 questions basées sur vos notes de cours</p>
+  </div>
+
+  <div class="score-bar">
+    <span>Score : <strong id="score-correct">0</strong> / <strong id="score-total">0</strong></span>
+    <span id="score-pct" style="color:var(--text-muted);font-size:13px"></span>
+    <button class="reset-btn" onclick="resetQuiz()">↺ Recommencer</button>
+  </div>
+
+  <div id="quiz-container"></div>
+</div>
+
+</main>
+</div>
+
+<script>
+// NAVIGATION
+function show(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// MEMO
+var memoData = [
+  { q: "Qu'est-ce que le Pathos ?", a: "Faire ressentir des émotions (tristesse, joie, colère, peur, compassion) à travers les gestes, la voix et l'intonation. L'un des 3 piliers d'Aristote." },
+  { q: "Qu'est-ce que le Logos ?", a: "Convaincre avec la logique et les arguments. Repose sur la maîtrise du discours et du sujet. L'un des 3 piliers d'Aristote." },
+  { q: "Qu'est-ce que l'Ethos ?", a: "Convaincre par la crédibilité et le caractère de l'orateur. Ce que le public perçoit de vous avant même que vous parliez." },
+  { q: "Les 4 étapes d'une introduction", a: "1. Accroche · 2. Sujet amené · 3. Problématique / objectif · 4. Annonce du plan." },
+  { q: "Qu'est-ce qu'un exorde ?", a: "La façon d'introduire une prise de parole (l'accroche). Court, clair et conçu pour capter l'attention dès les premières secondes." },
+  { q: "Le trac, c'est quoi ?", a: "Un apport d'énergie causé par les hormones de stress (adrénaline). À voir comme un ami — il vous donne des forces supplémentaires." },
+  { q: "Règle du verbal vs non-verbal", a: "80% du message passe par les gestes, l'attitude, le regard et le corps. Seulement 20% est verbal. (Secret n°21)" },
+  { q: "Le « squelette » d'un discours", a: "UNE idée-force centrale qui est le cœur de l'intervention. Chaque argument doit y être relié. Revenez souvent à votre squelette. (Secret n°26)" },
+  { q: "Qu'est-ce que l'art oratoire ?", a: "L'art de la prise de parole en public. C'est l'art d'être convaincu, donc convaincant." },
+  { q: "Méthode Dale Carnegie (3 étapes)", a: "1. Ayez un plan · 2. Restez sur ce plan · 3. Résumez les points importants à la fin." }
+];
+
+function buildMemo() {
+  var grid = document.getElementById('memo-grid');
+  grid.innerHTML = '';
+  memoData.forEach(function(item) {
+    var card = document.createElement('div');
+    card.className = 'memo-card';
+    card.innerHTML = '<div class="memo-front">' + item.q + '</div><div class="memo-back">' + item.a + '</div><div class="memo-toggle">Cliquer pour révéler →</div>';
+    card.addEventListener('click', function() {
+      this.classList.toggle('open');
+      this.querySelector('.memo-toggle').textContent = this.classList.contains('open') ? '↑ Masquer' : 'Cliquer pour révéler →';
+    });
+    grid.appendChild(card);
+  });
+}
+
+// QUIZ
+var quizData = [
+  { q: "Selon Aristote, quel pilier correspond à l'émotion ?", opts: ["Logos", "Ethos", "Pathos", "Kairos"], a: 2, exp: "Le Pathos = faire ressentir (tristesse, joie, colère, peur, compassion) à travers gestes, voix et intonation." },
+  { q: "Quelle est la première étape de l'introduction d'un discours ?", opts: ["La problématique", "L'annonce du plan", "Le sujet amené", "L'accroche"], a: 3, exp: "L'accroche (exorde) capte l'attention dès les premières secondes." },
+  { q: "Si l'attention n'est pas capturée dans les X premières secondes, l'intervention est ratée. Quelle est la valeur de X ?", opts: ["10 secondes", "30 secondes", "1 minute", "15 secondes"], a: 1, exp: "Secret n°6 : 30 premières secondes = tout se joue là." },
+  { q: "Le trac est un...", opts: ["Manque de confiance", "Apport d'énergie causé par l'adrénaline", "Signe de mauvaise préparation", "Problème à éliminer"], a: 1, exp: "Secret n°1 & n°28 : le trac = énergie en PLUS. Voyez-le comme un ami qui vous donne des forces." },
+  { q: "Quelle proportion de notre message est verbale ?", opts: ["80%", "50%", "20%", "40%"], a: 2, exp: "Secret n°21 : 80% du message = gestes, attitude, regard, corps. Seulement 20% est verbal." },
+  { q: "L'Ethos convainc par...", opts: ["Les émotions", "La logique et les arguments", "La crédibilité de l'orateur", "La beauté du discours"], a: 2, exp: "L'Ethos = convaincre par la crédibilité et le caractère de la personne." },
+  { q: "Combien d'étapes comprend l'introduction d'un discours ?", opts: ["3", "5", "4", "2"], a: 2, exp: "4 étapes : 1° Accroche · 2° Sujet amené · 3° Problématique · 4° Annonce du plan." },
+  { q: "Qu'est-ce qu'un 'squelette' dans un discours ?", opts: ["Le plan détaillé", "Une idée-force centrale à laquelle tout est relié", "La conclusion", "L'accroche de départ"], a: 1, exp: "Secret n°26 : le squelette est UNE idée-force qui est le cœur de l'intervention." },
+  { q: "Votre manière d'être compte combien de fois plus que votre manière de parler ?", opts: ["2 fois", "5 fois", "10 fois", "3 fois"], a: 2, exp: "Secret n°24 : votre manière d'être (présence, gestuelle, regard) compte 10 fois plus." },
+  { q: "Combien de règles de base compte l'art oratoire selon vos notes ?", opts: ["5", "6", "7", "8"], a: 2, exp: "7 règles : se connaître, connaître son public, maîtriser son sujet, respiration, se préparer, gestuelle, regard." }
+];
+
+var answered = {};
+var correct = 0;
+
+function buildQuiz() {
+  var container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizData.forEach(function(q, i) {
+    var div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = '<div class="quiz-question">' + (i + 1) + '. ' + q.q + '</div><div class="quiz-opts" id="qopts-' + i + '">' +
+      q.opts.map(function(o, j) {
+        return '<button class="quiz-opt" onclick="answer(' + i + ',' + j + ')">' + o + '</button>';
+      }).join('') +
+    '</div><div class="quiz-feedback" id="qfb-' + i + '"></div>';
+    container.appendChild(div);
+  });
+  updateScore();
+}
+
+function answer(qi, oi) {
+  if (answered[qi] !== undefined) return;
+  answered[qi] = oi;
+  var opts = document.querySelectorAll('#qopts-' + qi + ' .quiz-opt');
+  opts.forEach(function(o) { o.style.pointerEvents = 'none'; });
+  if (oi === quizData[qi].a) {
+    correct++;
+    opts[oi].classList.add('correct');
+  } else {
+    opts[oi].classList.add('wrong');
+    opts[quizData[qi].a].classList.add('correct');
+  }
+  var fb = document.getElementById('qfb-' + qi);
+  fb.style.display = 'block';
+  fb.className = 'quiz-feedback ' + (oi === quizData[qi].a ? 'fb-correct' : 'fb-wrong');
+  fb.textContent = (oi === quizData[qi].a ? '✓ ' : '✗ ') + quizData[qi].exp;
+  updateScore();
+}
+
+function updateScore() {
+  var total = Object.keys(answered).length;
+  document.getElementById('score-correct').textContent = correct;
+  document.getElementById('score-total').textContent = total;
+  var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  document.getElementById('score-pct').textContent = total > 0 ? '(' + pct + '%)' : '';
+  // Update progress bar
+  var prog = Math.round((total / quizData.length) * 100);
+  document.getElementById('prog-fill').style.width = prog + '%';
+  document.getElementById('prog-text').textContent = total + ' / ' + quizData.length;
+}
+
+function resetQuiz() {
+  answered = {};
+  correct = 0;
+  buildQuiz();
+  document.getElementById('prog-fill').style.width = '0%';
+  document.getElementById('prog-text').textContent = '0 / ' + quizData.length;
+}
+
+buildMemo();
+buildQuiz();
+</script>
+</body>
+</html>
